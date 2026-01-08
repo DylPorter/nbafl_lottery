@@ -1,0 +1,478 @@
+.draglist-root {
+  max-width: 480px;
+  margin: 24px auto;
+  margin-top: 0px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color: inherit;
+}
+
+.header {
+    font-size: 32px;
+    margin: 0;
+    margin-bottom: -10px;
+}
+
+.draglist-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.subheader {
+  color: #cbd5e1; /* slightly darker than page text */
+  font-weight: 400;
+  font-size: 0.8rem;
+}
+
+.controls-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.drag-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #ffffff; /* keep items light so they stand out */
+  color: #111827; /* dark text on light item */
+  margin-bottom: 0; /* spacing handled by parent gap to keep consistent */
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+  cursor: grab;
+}
+
+.drag-item:active {
+  cursor: grabbing;
+}
+.drag-item .ordinal {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #c3c4c6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: #111827;
+  flex-shrink: 0;
+}
+
+.probability-section {
+  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.probability {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #1f2937;
+  background: rgba(59, 130, 246, 0.1);
+  padding: 4px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.odds-popup {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(16,24,40,0.1);
+  padding: 8px 12px;
+  margin-top: 4px;
+  z-index: 40;
+  min-width: 140px;
+}
+
+.odds-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #374151;
+}
+
+.odds-row span:first-child {
+  font-weight: 500;
+  margin-right: 12px;
+}
+
+.odds-value {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.drag-item .team {
+  flex: 1 1 auto;
+  text-align: left; /* ensure team names are left-aligned */
+  white-space: normal; /* allow wrapping for long names */
+  word-break: break-word;
+  padding: 0 6px;
+}
+
+.owner {
+  font-style: italic;
+  color: #6b7280;
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
+.owner-main { margin: 0 }
+.original { margin: 0 }
+.beneficiary { 
+  font-weight: 700;
+  color: #111827;
+}
+.non-beneficiary {
+  color: #9ca3af;
+  text-decoration: line-through;
+}
+
+.protection-label {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+.assign-btn {
+  padding: 6px 10px;
+  margin-right: 4px;
+  background: transparent;
+  border: 2px solid rgba(17, 24, 39, 0.6);
+  color: rgba(17, 24, 39, 0.6);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.assign-btn:hover {
+  background: rgba(15,23,42,0.02);
+}
+
+.assign-select {
+  /* match previous assign-btn styling so the select looks like the button */
+  padding: 6px 10px;
+  margin-right: 4px;
+  background: transparent;
+  border: 2px solid rgba(17, 24, 39, 0.6);
+  color: rgba(17, 24, 39, 0.6);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.assign-wrap { position: relative; }
+
+.assign-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(16,24,40,0.08);
+  z-index: 50;
+}
+
+.assign-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+  max-height: 220px;
+  overflow: auto;
+}
+
+.assign-menu li {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.assign-menu li:hover { background: rgba(16,24,40,0.03); }
+
+/* Make menu wide enough for option text while keeping button width unchanged */
+.assign-menu { min-width: max-content; }
+.assign-menu ul li { white-space: nowrap; }
+.drag-item .handle {
+  opacity: 0.6;
+}
+
+
+.btn {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: #fff; /* keep button light to stand out on dark bg */
+  color: #111827; /* dark text for contrast */
+  cursor: pointer;
+}
+
+.btn.shuffle {
+  background: linear-gradient(180deg,#f8fafc,#fff);
+}
+
+.btn.simulate {
+  background: #fff7d6; /* light golden */
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.btn.stats {
+  background: #fff7d6; /* light golden - same as simulate button */
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.draglist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* uniform vertical spacing for list items */
+}
+
+/* extra spacing and divider after top-6 */
+.after-top6 {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 6px 0 0 0; /* extra vertical space */
+}
+
+.divider {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 8px 0;
+}
+
+.divider::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  background: rgba(229,231,235,0.12);
+  transform: translateY(-50%);
+}
+
+.divider span {
+  position: relative;
+  padding: 6px 12px;
+  background: #1f2937; /* same as page background so text appears inset */
+  color: rgb(229,231,235);
+  font-weight: 600;
+  z-index: 1;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+.top-six-item {
+  /* light golden background to indicate lottery picks */
+  background: #fff7d6; /* light golden */
+  border-color: rgba(160,124,23,0.12);
+}
+
+/* Simulate Modal Styles */
+.simulate-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.simulate-modal {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  max-width: 400px; /* Keep original width for single simulation */
+  width: 90%;
+  /* Removed max-height and overflow to let modal fit content */
+}
+
+.stats-modal {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  max-width: 900px; /* Much wider for stats table */
+  width: 95%;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.modal-close:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.modal-content {
+  padding: 20px 24px;
+  /* Removed max-height and overflow-y to let content fit naturally */
+}
+
+.result-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.result-row:last-child {
+  border-bottom: none;
+}
+
+.result-position {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: #c3c4c6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: #111827;
+  flex-shrink: 0;
+}
+
+.result-odds {
+  width: 40px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #1f2937;
+  background: rgba(59, 130, 246, 0.1);
+  padding: 4px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.result-team {
+  flex: 1;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.result-owner-main {
+  margin: 0;
+  font-style: italic;
+}
+
+.result-original {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.result-protection {
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding: 20px 24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Stats Modal Styles */
+.stats-header {
+  display: grid;
+  grid-template-columns: 2fr repeat(6, 1fr);
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: 2fr repeat(6, 1fr);
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  align-items: center;
+}
+
+.stats-row:last-child {
+  border-bottom: none;
+}
+
+.stats-team {
+  font-weight: 500;
+  color: #1f2937;
+  font-size: 0.85rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stats-position {
+  text-align: center;
+  font-weight: 600;
+  color: #1f2937;
+  font-size: 0.9rem;
+  background: rgba(59, 130, 246, 0.1);
+  padding: 4px 8px;
+  border-radius: 4px;
+  min-width: 32px;
+}
+
+.stats-score {
+  text-align: center;
+  font-weight: 700;
+  color: #059669;
+  font-size: 0.9rem;
+  background: rgba(5, 150, 105, 0.1);
+  padding: 4px 8px;
+  border-radius: 4px;
+  min-width: 40px;
+}
